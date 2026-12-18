@@ -4,11 +4,13 @@ const cors = require('cors')
 require('dotenv').config()
 
 const connectDB = require('./config/db')
+const studentRoutes = require('./routes/studentRoutes')
 
 const app = express()
 
 app.use(cors())
 app.use(express.json())
+app.use('/api/students', studentRoutes)
 
 app.get('/', (req, res) => {
   res.send('SkillBridge Backend is running!')
