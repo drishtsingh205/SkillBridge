@@ -1,0 +1,515 @@
+
+/* =========================
+   GLOBAL STYLING
+========================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: #F8F5EC;
+  color: #343D2B;
+}
+
+.app {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 8%;
+  background: #F8F5EC;
+  border-bottom: 1px solid #E5DFC9;
+}
+
+.logo {
+  font-size: 28px;
+  font-weight: 800;
+  color: #343D2B;
+  letter-spacing: -1px;
+}
+
+.logo span {
+  color: #7C8760;
+}
+
+.nav-links {
+  display: flex;
+  gap: 35px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #656A53;
+  font-size: 15px;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: #343D2B;
+}
+
+.nav-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 30px;
+  padding: 13px 25px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.login-btn {
+  background: transparent;
+  color: #343D2B;
+}
+
+.login-btn:hover {
+  background: #E9E2CF;
+}
+
+.signup-btn,
+.primary-btn {
+  background: #596344;
+  color: #fff;
+}
+
+.signup-btn:hover,
+.primary-btn:hover {
+  background: #343D2B;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(52, 61, 43, 0.2);
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+
+.hero-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 60px;
+  padding: 110px 8%;
+  background:
+    radial-gradient(circle at 85% 40%, #E3E5D5, transparent 35%),
+    #E9E2CF;
+}
+
+.hero-content {
+  max-width: 620px;
+}
+
+.tagline {
+  color: #74805B;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 25px;
+}
+
+.hero-content h1 {
+  font-size: clamp(38px, 5vw, 58px);
+  line-height: 1.15;
+  margin-bottom: 25px;
+  color: #343D2B;
+  letter-spacing: -1.8px;
+}
+
+.hero-content h1 span {
+  color: #77835D;
+}
+
+.hero-description {
+  color: #696B59;
+  font-size: 17px;
+  line-height: 1.8;
+  margin-bottom: 32px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 15px;
+}
+
+.primary-btn {
+  padding: 15px 28px;
+}
+
+.secondary-btn {
+  background: transparent;
+  color: #465139;
+  border: 1px solid #7C8760;
+}
+
+.secondary-btn:hover {
+  background: #D8DDC8;
+  transform: translateY(-3px);
+}
+
+/* =========================
+   DASHBOARD CARD
+========================= */
+
+.hero-card {
+  width: 370px;
+  background: #F8F5EC;
+  padding: 32px;
+  border: 1px solid #E1DDCA;
+  border-radius: 22px;
+  box-shadow: 0 18px 45px rgba(75, 78, 52, 0.12);
+  transition: 0.3s;
+}
+
+.hero-card:hover {
+  transform: translateY(-6px);
+}
+
+.hero-card h3 {
+  font-size: 23px;
+  margin-bottom: 12px;
+  color: #343D2B;
+}
+
+.hero-card > p {
+  color: #82836D;
+  margin-bottom: 25px;
+}
+
+.dashboard-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 13px;
+  margin-top: 12px;
+  background: #EDEEDF;
+  border: 1px solid #E0E2D1;
+  border-radius: 12px;
+  font-size: 14px;
+  color: #465139;
+}
+
+.dashboard-item strong {
+  color: #68764B;
+  font-size: 13px;
+}
+
+/* =========================
+   FEATURES SECTION
+========================= */
+
+.features-section {
+  padding: 85px 8%;
+  text-align: center;
+  background: #F8F5EC;
+}
+
+.features-section h2 {
+  font-size: 34px;
+  margin-bottom: 48px;
+  color: #343D2B;
+}
+
+.features-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.feature-card {
+  background: #F0EDDF;
+  padding: 38px 25px;
+  border: 1px solid #E4E0CE;
+  border-radius: 18px;
+  transition: all 0.3s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-8px);
+  background: #E9E8D8;
+  box-shadow: 0 12px 28px rgba(75, 78, 52, 0.1);
+}
+
+.feature-card h3 {
+  margin-bottom: 17px;
+  color: #596344;
+  font-size: 20px;
+}
+
+.feature-card p {
+  color: #777966;
+  line-height: 1.7;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+  text-align: center;
+  padding: 28px;
+  background: #343D2B;
+  color: #E9E2CF;
+  font-size: 14px;
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 768px) {
+  .navbar {
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .nav-links {
+    gap: 15px;
+  }
+
+  .hero-section {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 65px 8%;
+  }
+
+  .hero-content h1 {
+    font-size: 38px;
+  }
+
+  .hero-card {
+    width: 100%;
+  }
+
+  .features-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav-links {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .nav-buttons {
+    width: 100%;
+  }
+
+  .hero-buttons {
+    flex-wrap: wrap;
+  }
+
+  .features-section h2 {
+    font-size: 27px;
+  }
+}
+
+.feature-icon {
+  width: 65px;
+  height: 65px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 22px;
+  border-radius: 18px;
+  background: #DDE2CE;
+  color: #596344;
+  transition: 0.3s ease;
+}
+
+.feature-card:hover .feature-icon {
+  background: #596344;
+  color: #F8F5EC;
+  transform: scale(1.08);
+}
+
+/* Dashboard sections */
+
+.dashboard-section {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid #e5dfce;
+}
+
+.dashboard-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #596344;
+  margin-bottom: 15px;
+}
+
+.dashboard-heading h4 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.skill-progress {
+  margin-bottom: 14px;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 7px;
+  font-size: 14px;
+}
+
+.progress-info strong {
+  color: #596344;
+}
+
+.progress-bar {
+  height: 8px;
+  background: #e9e2cf;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress-bar div {
+  height: 100%;
+  background: #78845d;
+  border-radius: 20px;
+}
+
+.match-score {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: #f0eddf;
+  padding: 15px;
+  border-radius: 12px;
+}
+
+.match-score strong {
+  font-size: 30px;
+  color: #596344;
+}
+
+.match-score span {
+  font-size: 13px;
+  color: #596344;
+}
+
+.roadmap-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0;
+}
+
+.roadmap-item p {
+  margin: 0;
+  font-size: 13px;
+  color: #596344;
+}
+
+.roadmap-dot {
+  width: 11px;
+  height: 11px;
+  border: 2px solid #9ba486;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.roadmap-dot.completed {
+  background: #596344;
+  border-color: #596344;
+}
+
+/* Dashboard responsive design */
+
+@media (max-width: 768px) {
+  .hero-section {
+    flex-direction: column;
+    gap: 35px;
+    padding: 50px 25px;
+  }
+
+  .hero-content,
+  .hero-card {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .hero-content h1 {
+    font-size: 38px;
+  }
+
+  .navbar {
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .nav-links {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .features-container {
+    flex-wrap: wrap;
+  }
+
+  .feature-card {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-content h1 {
+    font-size: 30px;
+  }
+
+  .hero-description {
+    font-size: 14px;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+  }
+
+  .hero-buttons button {
+    width: 100%;
+  }
+
+  .navbar {
+    justify-content: center;
+  }
+
+  .nav-buttons {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .nav-links {
+    gap: 18px;
+  }
+
+  .match-score strong {
+    font-size: 25px;
+  }
+}
+
