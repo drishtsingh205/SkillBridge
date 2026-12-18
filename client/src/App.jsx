@@ -8,9 +8,11 @@ import {
   Route
 } from 'lucide-react'
 
+import { Routes, Route as RouterRoute, Link } from 'react-router-dom'
+import StudentProfile from './components/StudentProfile'
 import './App.css'
 
-function App() {
+function Home() {
   return (
     <div className="app">
 
@@ -28,12 +30,15 @@ function App() {
 
         <div className="nav-buttons">
           <button className="login-btn">Login</button>
-          <button className="signup-btn">Sign Up</button>
+          <Link to="/profile">
+            <button className="signup-btn">Sign Up</button>
+          </Link>
         </div>
       </nav>
 
       {/* Hero Section */}
       <section className="hero-section" id="home">
+
         <div className="hero-content">
           <p className="tagline">
             YOUR CAREER JOURNEY STARTS HERE
@@ -51,13 +56,17 @@ function App() {
           </p>
 
           <div className="hero-buttons">
-            <button className="primary-btn">
-              Get Started
-            </button>
+            <Link to="/profile">
+              <button className="primary-btn">
+                Get Started
+              </button>
+            </Link>
 
-            <button className="secondary-btn">
-              Explore Features
-            </button>
+            <a href="#features">
+              <button className="secondary-btn">
+                Explore Features
+              </button>
+            </a>
           </div>
         </div>
 
@@ -73,35 +82,22 @@ function App() {
               <h4>Skill Progress</h4>
             </div>
 
-            <div className="skill-progress">
-              <div className="progress-info">
-                <span>JavaScript</span>
-                <strong>80%</strong>
-              </div>
-              <div className="progress-bar">
-                <div style={{ width: '80%' }}></div>
-              </div>
-            </div>
+            {[
+              { name: 'JavaScript', progress: 80 },
+              { name: 'React', progress: 65 },
+              { name: 'Node.js', progress: 45 }
+            ].map((skill) => (
+              <div className="skill-progress" key={skill.name}>
+                <div className="progress-info">
+                  <span>{skill.name}</span>
+                  <strong>{skill.progress}%</strong>
+                </div>
 
-            <div className="skill-progress">
-              <div className="progress-info">
-                <span>React</span>
-                <strong>65%</strong>
+                <div className="progress-bar">
+                  <div style={{ width: `${skill.progress}%` }} />
+                </div>
               </div>
-              <div className="progress-bar">
-                <div style={{ width: '65%' }}></div>
-              </div>
-            </div>
-
-            <div className="skill-progress">
-              <div className="progress-info">
-                <span>Node.js</span>
-                <strong>45%</strong>
-              </div>
-              <div className="progress-bar">
-                <div style={{ width: '45%' }}></div>
-              </div>
-            </div>
+            ))}
           </div>
 
           {/* Job Match */}
@@ -140,9 +136,10 @@ function App() {
             </div>
           </div>
         </div>
+
       </section>
 
-      {/* Features Section */}
+      {/* Features */}
       <section className="features-section" id="features">
         <h2>Everything You Need to Prepare</h2>
 
@@ -195,6 +192,14 @@ function App() {
   )
 }
 
-export default App
+function App() {
+  return (
+    <Routes>
+      <RouterRoute path="/" element={<Home />} />
+      <RouterRoute path="/profile" element={<StudentProfile />} />
+    </Routes>
+  )
+}
 
+export default App
 

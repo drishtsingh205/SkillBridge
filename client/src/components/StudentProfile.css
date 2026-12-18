@@ -1,0 +1,135 @@
+
+.profile-page {
+  min-height: 100vh;
+  padding: 60px 8%;
+  background: #F8F5EC;
+  color: #343D2B;
+}
+
+.profile-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.profile-header h1 {
+  font-size: 36px;
+  margin-bottom: 12px;
+  color: #343D2B;
+}
+
+.profile-header p {
+  color: #68705B;
+  font-size: 16px;
+}
+
+/* Form container */
+
+.profile-form {
+  max-width: 850px;
+  margin: auto;
+  background: #FFFDF7;
+  padding: 35px;
+  border-radius: 18px;
+  box-shadow: 0 8px 25px rgba(52, 61, 43, 0.08);
+}
+
+/* Form sections */
+
+.form-section {
+  margin-bottom: 35px;
+  padding-bottom: 25px;
+  border-bottom: 1px solid #E5DFCE;
+}
+
+.form-section h2 {
+  font-size: 22px;
+  color: #596344;
+  margin-bottom: 22px;
+}
+
+/* Input fields */
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #343D2B;
+}
+
+.form-group input,
+.form-group textarea {
+  padding: 13px 15px;
+  border: 1px solid #D8D3C4;
+  border-radius: 9px;
+  background: #F8F5EC;
+  color: #343D2B;
+  font-size: 14px;
+  outline: none;
+  transition: 0.3s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: #78845D;
+  box-shadow: 0 0 0 3px rgba(120, 132, 93, 0.12);
+}
+
+.form-group textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+/* Save button */
+
+.profile-form .primary-btn {
+  padding: 14px 30px;
+  border: none;
+  border-radius: 30px;
+  background: #596344;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.profile-form .primary-btn:hover {
+  background: #343D2B;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+  .profile-page {
+    padding: 35px 5%;
+  }
+
+  .profile-header h1 {
+    font-size: 28px;
+  }
+
+  .profile-form {
+    padding: 22px 18px;
+  }
+
+  .form-section h2 {
+    font-size: 19px;
+  }
+
+  .profile-form .primary-btn {
+    width: 100%;
+  }
+}
+
+.success-message {
+  margin-top: 20px;
+  color: #596344;
+  font-weight: 600;
+  font-size: 15px;
+}
+
