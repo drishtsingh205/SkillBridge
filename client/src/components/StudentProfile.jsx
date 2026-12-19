@@ -19,6 +19,8 @@ function StudentProfile() {
   })
 
   const [message, setMessage] = useState('')
+  const [loading, setLoading] = useState(false)
+     const [error, setError] = useState('')
 
   // Handle input changes
   const handleChange = (e) => {
@@ -31,13 +33,43 @@ function StudentProfile() {
   }
 
   // Handle form submission
-  const handleSubmit = (e) => {
-    e.preventDefault()
+  
+const handleSubmit = async (e) => {
+  e.preventDefault()
 
-    console.log('Student Profile:', formData)
+  setLoading(true)
+  setMessage('')
+  setError('')
+
+  try {
+    const response = await fetch(
+      'http://localhost:5000/api/students',
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(formData)
+      }
+    )
+
+    const data = await response.json()
+
+    if (!response.ok) {
+      throw new Error(data.message || 'Something went wrong')
+    }
 
     setMessage('Your profile has been saved successfully!')
+
+    console.log('Saved Student:', data.student)
+
+  } catch (err) {
+    setError(err.message)
+  } finally {
+    setLoading(false)
   }
+}
+
 
   return (
     <div className="profile-page">
@@ -190,13 +222,20 @@ function StudentProfile() {
           </div>
         </section>
 
-        <button type="submit" className="primary-btn">
-          Save Profile
-        </button>
+       <button
+  type="submit"
+  className="primary-btn"
+  disabled={loading}
+>
+  {loading ? 'Saving...' : 'Save Profile'}
+    </button>
 
         {message && (
           <p className="success-message">{message}</p>
         )}
+        {error && (
+  <p className="error-message">{error}</p>
+     )}
 
       </form>
     </div>
