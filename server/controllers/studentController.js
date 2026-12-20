@@ -57,5 +57,58 @@ const createStudent = async (req, res) => {
     })
   }
 }
+// Get student profile by ID
+const getStudentById = async (req, res) => {
+  try {
+    const student = await Student.findById(req.params.id)
 
-module.exports = { createStudent }
+    if (!student) {
+      return res.status(404).json({
+        message: 'Student not found'
+      })
+    }
+
+    res.status(200).json({
+      message: 'Student profile fetched successfully!',
+      student
+    })
+
+  } catch (error) {
+    res.status(500).json({
+      message: 'Failed to fetch student profile.',
+      error: error.message
+    })
+  }
+}
+// Update an existing student profile
+const updateStudent = async (req, res) => {
+  try {
+    const updatedStudent = await Student.findByIdAndUpdate(
+      req.params.id,
+      req.body,
+      {
+        new: true,
+        runValidators: true
+      }
+    )
+
+    if (!updatedStudent) {
+      return res.status(404).json({
+        message: 'Student not found'
+      })
+    }
+
+    res.status(200).json({
+      message: 'Student profile updated successfully!',
+      student: updatedStudent
+    })
+
+  } catch (error) {
+    res.status(500).json({
+      message: 'Failed to update student profile.',
+      error: error.message
+    })
+  }
+}
+
+module.exports = { createStudent,getStudentById, updateStudent }
