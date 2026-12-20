@@ -110,5 +110,30 @@ const updateStudent = async (req, res) => {
     })
   }
 }
+// Delete a student profile
+const deleteStudent = async (req, res) => {
+  try {
+    const deletedStudent = await Student.findByIdAndDelete(
+      req.params.id
+    )
 
-module.exports = { createStudent,getStudentById, updateStudent }
+    if (!deletedStudent) {
+      return res.status(404).json({
+        message: 'Student not found'
+      })
+    }
+
+    res.status(200).json({
+      message: 'Student profile deleted successfully!',
+      student: deletedStudent
+    })
+
+  } catch (error) {
+    res.status(500).json({
+      message: 'Failed to delete student profile.',
+      error: error.message
+    })
+  }
+}
+
+module.exports = { createStudent,getStudentById, updateStudent, deleteStudent }
