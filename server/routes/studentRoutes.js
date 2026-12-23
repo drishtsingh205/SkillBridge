@@ -8,11 +8,18 @@ const {
   createStudent,
   getStudentById,
   updateStudent,
-  deleteStudent
+  deleteStudent,
+  getMyProfile,
+  updateMyProfile
 } = require('../controllers/studentController')
 
 // All routes below require authentication
 router.use(protect)
+// Get logged-in user's profile
+router.get('/me', getMyProfile)
+
+// Update logged-in user's profile
+router.put('/me', updateMyProfile)
 
 // Create student profile
 router.post('/', createStudent)
