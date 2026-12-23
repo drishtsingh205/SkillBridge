@@ -1,17 +1,29 @@
+
 const express = require('express')
 const router = express.Router()
+
+const protect = require('../middleware/authMiddleware')
 
 const {
   createStudent,
   getStudentById,
-  updateStudent
+  updateStudent,
+  deleteStudent
 } = require('../controllers/studentController')
 
-// POST: Create a student profile
+// All routes below require authentication
+router.use(protect)
+
+// Create student profile
 router.post('/', createStudent)
 
-// GET: Get student profile by ID
+// Get student profile
 router.get('/:id', getStudentById)
+
+// Update student profile
 router.put('/:id', updateStudent)
+
+// Delete student profile
+router.delete('/:id', deleteStudent)
 
 module.exports = router

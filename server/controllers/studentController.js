@@ -18,12 +18,12 @@ const createStudent = async (req, res) => {
       githubLink
     } = req.body
 
-    // Convert comma-separated skills into an array
     const skillsArray = Array.isArray(skills)
       ? skills
       : (skills || '').split(',').map(skill => skill.trim()).filter(Boolean)
 
     const newStudent = new Student({
+      userId: req.user.id,
       fullName,
       email,
       location,
@@ -57,10 +57,14 @@ const createStudent = async (req, res) => {
     })
   }
 }
-// Get student profile by ID
+
+// Get logged-in user's student profile
 const getStudentById = async (req, res) => {
   try {
-    const student = await Student.findById(req.params.id)
+    const student = await Student.findOne({
+      _id: req.params.id,
+      userId: req.user.id
+    })
 
     if (!student) {
       return res.status(404).json({
@@ -80,12 +84,22 @@ const getStudentById = async (req, res) => {
     })
   }
 }
-// Update an existing student profile
+
+// Update logged-in user's profile
 const updateStudent = async (req, res) => {
   try {
-    const updatedStudent = await Student.findByIdAndUpdate(
-      req.params.id,
-      req.body,
+    const {
+      userId,
+      _id,
+      ...updateData
+    } = req.body
+
+    const updatedStudent = await Student.findOneAndUpdate(
+      {
+        _id: req.params.id,
+        userId: req.user.id
+      },
+      updateData,
       {
         new: true,
         runValidators: true
@@ -110,12 +124,14 @@ const updateStudent = async (req, res) => {
     })
   }
 }
-// Delete a student profile
+
+// Delete logged-in user's profile
 const deleteStudent = async (req, res) => {
   try {
-    const deletedStudent = await Student.findByIdAndDelete(
-      req.params.id
-    )
+    const deletedStudent = await Student.findOneAndDelete({
+      _id: req.params.id,
+      userId: req.user.id
+    })
 
     if (!deletedStudent) {
       return res.status(404).json({
@@ -136,4 +152,10 @@ const deleteStudent = async (req, res) => {
   }
 }
 
-module.exports = { createStudent,getStudentById, updateStudent, deleteStudent }
+module.exports = {
+  createStudent,
+  getStudentById,
+  updateStudent,
+  deleteStudent
+}
+
