@@ -7,9 +7,12 @@ import {
   ChartNoAxesCombined,
   Route
 } from 'lucide-react'
+import Dashboard from './components/Dashboard'
+import Signup from './components/Signup'
 
 import { Routes, Route as RouterRoute, Link } from 'react-router-dom'
 import StudentProfile from './components/StudentProfile'
+import Login from './components/Login'
 import './App.css'
 
 function Home() {
@@ -29,10 +32,12 @@ function Home() {
         </div>
 
         <div className="nav-buttons">
-          <button className="login-btn">Login</button>
-          <Link to="/profile">
-            <button className="signup-btn">Sign Up</button>
-          </Link>
+          <Link to="/login">
+      <button className="login-btn">Login</button>
+    </Link>
+         <Link to="/signup">
+  <button className="signup-btn">Sign Up</button>
+</Link>
         </div>
       </nav>
 
@@ -196,7 +201,10 @@ function App() {
   return (
     <Routes>
       <RouterRoute path="/" element={<Home />} />
+      <RouterRoute path="/login" element={<Login />} />
       <RouterRoute path="/profile" element={<StudentProfile />} />
+      <RouterRoute path="/dashboard" element={<Dashboard />} />
+      <RouterRoute path="/signup" element={<Signup />} />
     </Routes>
   )
 }
