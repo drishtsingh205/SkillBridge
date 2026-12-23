@@ -10,6 +10,7 @@ import {
 import Dashboard from './components/Dashboard'
 import Signup from './components/Signup'
 import ProtectedRoute from './components/ProtectedRoute'
+import JobListings from './components/JobListings'
 
 import { Routes, Route as RouterRoute, Link } from 'react-router-dom'
 import StudentProfile from './components/StudentProfile'
@@ -208,6 +209,7 @@ function App() {
       <RouterRoute element={<ProtectedRoute />}>
         <RouterRoute path="/profile" element={<StudentProfile />} />
         <RouterRoute path="/dashboard" element={<Dashboard />} />
+        <RouterRoute path="/jobs" element={<JobListings />} />
       </RouterRoute>
     </Routes>
   )
