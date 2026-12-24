@@ -1,0 +1,135 @@
+
+.job-details-page {
+  min-height: 100vh;
+  padding: 50px 8%;
+  background: #f5f0e5;
+  color: #34372a;
+}
+
+.job-details-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 40px;
+  background: #fffdf7;
+  border-radius: 16px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+.back-to-jobs {
+  display: inline-block;
+  margin-bottom: 30px;
+  color: #59613b;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.back-to-jobs:hover {
+  text-decoration: underline;
+}
+
+.job-details-header {
+  border-bottom: 1px solid #dedbcf;
+  padding-bottom: 25px;
+  margin-bottom: 25px;
+}
+
+.job-details-header h1 {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.job-details-header h2 {
+  font-size: 21px;
+  color: #77785f;
+  margin-bottom: 18px;
+}
+
+.job-details-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.job-details-tags span {
+  background: #e9eadb;
+  color: #454c30;
+  padding: 8px 14px;
+  border-radius: 20px;
+  font-size: 14px;
+}
+
+.job-details-section {
+  margin-bottom: 28px;
+}
+
+.job-details-section h3 {
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+.job-details-section p,
+.job-details-section li {
+  color: #66665a;
+  line-height: 1.7;
+}
+
+.job-details-section ul {
+  padding-left: 22px;
+}
+
+.job-details-section li {
+  margin-bottom: 8px;
+}
+
+.job-details-section .job-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.job-details-section .job-skills span {
+  background: #e9eadb;
+  color: #454c30;
+  padding: 8px 13px;
+  border-radius: 20px;
+  font-size: 14px;
+}
+
+.job-details-container .apply-btn {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 12px 25px;
+  background: #59613b;
+  color: white;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.job-details-container .apply-btn:hover {
+  background: #41482b;
+}
+
+.job-details-message {
+  text-align: center;
+  padding: 50px;
+  color: #454c30;
+}
+
+.error-message {
+  color: #b42318;
+}
+
+@media (max-width: 600px) {
+  .job-details-page {
+    padding: 25px 15px;
+  }
+
+  .job-details-container {
+    padding: 22px;
+  }
+
+  .job-details-header h1 {
+    font-size: 25px;
+  }
+}

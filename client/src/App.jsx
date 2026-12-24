@@ -7,6 +7,7 @@ import {
   ChartNoAxesCombined,
   Route
 } from 'lucide-react'
+import JobDetails from './components/JobDetails'
 import Dashboard from './components/Dashboard'
 import Signup from './components/Signup'
 import ProtectedRoute from './components/ProtectedRoute'
@@ -209,6 +210,7 @@ function App() {
       <RouterRoute element={<ProtectedRoute />}>
         <RouterRoute path="/profile" element={<StudentProfile />} />
         <RouterRoute path="/dashboard" element={<Dashboard />} />
+        <RouterRoute path="/jobs/:id" element={<JobDetails />} />
         <RouterRoute path="/jobs" element={<JobListings />} />
       </RouterRoute>
     </Routes>

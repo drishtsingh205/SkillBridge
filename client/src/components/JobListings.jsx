@@ -1,5 +1,6 @@
 
 import { useState, useEffect } from 'react'
+import { Link } from 'react-router-dom'
 import './JobListings.css'
 
 function JobListings() {
@@ -12,20 +13,18 @@ function JobListings() {
   const [jobType, setJobType] = useState('')
   const [workMode, setWorkMode] = useState('')
 
+  // Fetch all jobs
   useEffect(() => {
     const fetchJobs = async () => {
       try {
-        const response = await fetch(
-          'http://localhost:5000/api/jobs'
-        )
-
+        const response = await fetch('http://localhost:5000/api/jobs')
         const data = await response.json()
 
         if (!response.ok) {
           throw new Error(data.message || 'Failed to fetch jobs.')
         }
 
-        setJobs(data.jobs)
+        setJobs(data.jobs || [])
       } catch (err) {
         setError(err.message)
       } finally {
@@ -36,7 +35,7 @@ function JobListings() {
     fetchJobs()
   }, [])
 
-  // Filter jobs based on search and selected filters
+  // Filter jobs
   const filteredJobs = jobs.filter(job => {
     const searchMatch =
       job.title.toLowerCase().includes(search.toLowerCase()) ||
@@ -51,7 +50,7 @@ function JobListings() {
     return searchMatch && jobTypeMatch && workModeMatch
   })
 
-  // Clear all filters
+  // Clear filters
   const clearFilters = () => {
     setSearch('')
     setJobType('')
@@ -68,6 +67,7 @@ function JobListings() {
 
   return (
     <div className="jobs-page">
+
       <div className="jobs-header">
         <h1>Explore Opportunities</h1>
         <p>Find internships and jobs that match your skills.</p>
@@ -116,6 +116,7 @@ function JobListings() {
 
       </div>
 
+      {/* Job Results */}
       {jobs.length === 0 ? (
         <p className="jobs-message">
           No jobs available right now.
@@ -131,8 +132,10 @@ function JobListings() {
           </p>
 
           <div className="jobs-grid">
+
             {filteredJobs.map(job => (
               <div className="job-card" key={job._id}>
+
                 <h2>{job.title}</h2>
                 <h3>{job.company}</h3>
 
@@ -144,12 +147,22 @@ function JobListings() {
 
                 <p>{job.description}</p>
 
+                {/* Skills */}
                 <div className="job-skills">
                   {job.skills?.map((skill, index) => (
                     <span key={index}>{skill}</span>
                   ))}
                 </div>
 
+                {/* View Details */}
+                <Link
+                  to={`/jobs/${job._id}`}
+                  className="view-details-btn"
+                >
+                  View Details
+                </Link>
+
+                {/* Apply Now */}
                 {job.applicationLink && (
                   <a
                     href={job.applicationLink}
@@ -160,11 +173,14 @@ function JobListings() {
                     Apply Now
                   </a>
                 )}
+
               </div>
             ))}
+
           </div>
         </>
       )}
+
     </div>
   )
 }

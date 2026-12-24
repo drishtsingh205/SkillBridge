@@ -59,7 +59,33 @@ const getAllJobs = async (req, res) => {
   }
 }
 
+// Get a single job by ID
+const getJobById = async (req, res) => {
+  try {
+    const job = await Job.findById(req.params.id)
+
+    if (!job) {
+      return res.status(404).json({
+        message: 'Job not found.'
+      })
+    }
+
+    res.status(200).json({
+      message: 'Job fetched successfully!',
+      job
+    })
+
+  } catch (error) {
+    res.status(500).json({
+      message: 'Failed to fetch job.',
+      error: error.message
+    })
+  }
+}
+
+
 module.exports = {
   createJob,
-  getAllJobs
+  getAllJobs,
+  getJobById
 }
