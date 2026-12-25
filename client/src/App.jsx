@@ -13,6 +13,8 @@ import Signup from './components/Signup'
 import ProtectedRoute from './components/ProtectedRoute'
 import JobListings from './components/JobListings'
 import JobMatches from './components/JobMatches'
+import CompanyExplorer from './components/CompanyExplorer'
+import CompanyDetails from './components/CompanyDetails'
 
 import { Routes, Route as RouterRoute, Link } from 'react-router-dom'
 import StudentProfile from './components/StudentProfile'
@@ -214,6 +216,8 @@ function App() {
         <RouterRoute path="/jobs/:id" element={<JobDetails />} />
         <RouterRoute path="/jobs" element={<JobListings />} />
         <RouterRoute path="/matches" element={<JobMatches />} />
+        <RouterRoute path="/companies" element={<CompanyExplorer />} />
+        <RouterRoute path="/companies/:id" element={<CompanyDetails />}/>
       </RouterRoute>
     </Routes>
   )

@@ -1,0 +1,166 @@
+
+.company-details-page {
+  min-height: 100vh;
+  background: #f5f2e9;
+  padding: 45px 8%;
+  color: #303326;
+}
+
+.company-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #59613b;
+  text-decoration: none;
+  font-weight: 600;
+  margin-bottom: 25px;
+}
+
+.company-back-btn:hover {
+  color: #41482c;
+}
+
+.company-details-card {
+  max-width: 950px;
+  margin: auto;
+  background: #fff;
+  padding: 40px;
+  border-radius: 18px;
+  border: 1px solid #e5e0d3;
+  box-shadow: 0 8px 25px rgba(55, 60, 38, 0.06);
+}
+
+.company-details-header {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid #e8e5db;
+}
+
+.company-details-logo {
+  width: 85px;
+  height: 85px;
+  background: #e9eadc;
+  color: #59613b;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.company-details-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.company-details-header h1 {
+  color: #424a2d;
+  font-size: 32px;
+  margin-bottom: 7px;
+}
+
+.company-details-header p {
+  color: #71804b;
+  font-weight: 600;
+}
+
+.company-detail-section {
+  padding: 25px 0;
+  border-bottom: 1px solid #eeece5;
+}
+
+.company-detail-section:last-child {
+  border-bottom: none;
+}
+
+.company-detail-section h2 {
+  color: #424a2d;
+  font-size: 20px;
+  margin-bottom: 14px;
+}
+
+.company-detail-section p {
+  color: #777765;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.company-info-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #777765;
+  margin: 12px 0;
+  font-size: 14px;
+}
+
+.company-info-item svg {
+  color: #71804b;
+}
+
+.company-info-item a {
+  color: #59613b;
+  text-decoration: none;
+}
+
+.company-info-item a:hover {
+  text-decoration: underline;
+}
+
+.company-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.company-tags span {
+  background: #e9eadc;
+  color: #59613b;
+  padding: 9px 15px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.hiring-process-list {
+  padding-left: 22px;
+  color: #777765;
+}
+
+.hiring-process-list li {
+  padding: 8px 0;
+  line-height: 1.6;
+}
+
+.company-details-message {
+  text-align: center;
+  padding: 50px 15px;
+  color: #59613b;
+}
+
+.error-message {
+  color: #b33a3a;
+}
+
+@media (max-width: 600px) {
+  .company-details-page {
+    padding: 30px 5%;
+  }
+
+  .company-details-card {
+    padding: 22px;
+  }
+
+  .company-details-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .company-details-header h1 {
+    font-size: 26px;
+  }
+}
