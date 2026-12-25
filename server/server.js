@@ -8,6 +8,7 @@ const authRoutes = require('./routes/authRoutes')
 const studentRoutes = require('./routes/studentRoutes')
 const jobRoutes = require('./routes/jobRoutes')
 const matchRoutes = require('./routes/matchRoutes')
+const learningProgressRoutes = require('./routes/learningProgressRoutes')
 
 const app = express()
 
@@ -17,6 +18,7 @@ app.use('/api/students', studentRoutes)
 app.use('/api/auth', authRoutes)
 app.use('/api/jobs', jobRoutes)
 app.use('/api/matches', matchRoutes)
+app.use('/api/learning-progress', learningProgressRoutes)
 
 app.get('/', (req, res) => {
   res.send('SkillBridge Backend is running!')

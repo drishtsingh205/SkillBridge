@@ -2,6 +2,23 @@
 const Student = require('../model/student')
 const Job = require('../model/Job')
 
+const getLearningTopics = (skill) => {
+  const roadmap = {
+    html: ['HTML basics', 'Forms', 'Semantic elements'],
+    css: ['Selectors', 'Flexbox', 'Responsive design'],
+    javascript: ['Variables', 'Functions', 'DOM manipulation'],
+    react: ['Components', 'Props and State', 'React Hooks'],
+    nodejs: ['Node.js basics', 'Express.js', 'REST APIs'],
+    mongodb: ['CRUD operations', 'Mongoose', 'Database relationships']
+  }
+
+  return roadmap[skill.trim().toLowerCase()] || [
+    `${skill} fundamentals`,
+    `${skill} practical concepts`,
+    `Build a small ${skill} project`
+  ]
+}
+
 // Compare student skills with job skills
 const getJobMatches = async (req, res) => {
   try {
@@ -42,12 +59,18 @@ const getJobMatches = async (req, res) => {
           )
         : 0
 
-      return {
-        job,
-        matchScore,
-        matchingSkills,
-        missingSkills
-      }
+      const learningRoadmap = missingSkills.map(skill => ({
+  skill,
+  topics: getLearningTopics(skill)
+}))
+
+return {
+  job,
+  matchScore,
+  matchingSkills,
+  missingSkills,
+  learningRoadmap
+}
     })
 
     // Show highest matching jobs first
