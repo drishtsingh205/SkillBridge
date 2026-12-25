@@ -12,6 +12,7 @@ import Dashboard from './components/Dashboard'
 import Signup from './components/Signup'
 import ProtectedRoute from './components/ProtectedRoute'
 import JobListings from './components/JobListings'
+import JobMatches from './components/JobMatches'
 
 import { Routes, Route as RouterRoute, Link } from 'react-router-dom'
 import StudentProfile from './components/StudentProfile'
@@ -212,6 +213,7 @@ function App() {
         <RouterRoute path="/dashboard" element={<Dashboard />} />
         <RouterRoute path="/jobs/:id" element={<JobDetails />} />
         <RouterRoute path="/jobs" element={<JobListings />} />
+        <RouterRoute path="/matches" element={<JobMatches />} />
       </RouterRoute>
     </Routes>
   )

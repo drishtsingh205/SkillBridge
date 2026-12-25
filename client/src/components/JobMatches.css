@@ -1,0 +1,168 @@
+
+.matches-page {
+  min-height: 100vh;
+  padding: 50px 8%;
+  background: #f5f0e5;
+  color: #34372a;
+}
+
+.matches-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.matches-header h1 {
+  font-size: 34px;
+  margin-bottom: 10px;
+}
+
+.matches-header p {
+  color: #77785f;
+}
+
+.matches-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+}
+
+.match-card {
+  background: #fffdf7;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.07);
+}
+
+.match-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.match-card-header h2 {
+  font-size: 21px;
+  margin-bottom: 8px;
+}
+
+.match-card-header h3 {
+  font-size: 16px;
+  color: #77785f;
+}
+
+.match-percentage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #59613b;
+}
+
+.match-percentage strong {
+  font-size: 25px;
+}
+
+.match-percentage span {
+  font-size: 12px;
+}
+
+.match-progress {
+  height: 9px;
+  background: #e5e2d7;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.match-progress-fill {
+  height: 100%;
+  background: #71804b;
+  border-radius: 10px;
+  transition: width 0.4s ease;
+}
+
+.match-job-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.match-job-info span {
+  background: #e9eadb;
+  color: #454c30;
+  padding: 7px 11px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+.match-skills-section {
+  margin-bottom: 20px;
+}
+
+.match-skills-section h4 {
+  margin-bottom: 12px;
+  font-size: 16px;
+}
+
+.match-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.match-skills span {
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+
+.matched-skill {
+  background: #e0ead9;
+  color: #38552f;
+}
+
+.missing-skill {
+  background: #f4e4d2;
+  color: #8a542c;
+}
+
+.match-skills-section p {
+  color: #77785f;
+  font-size: 14px;
+}
+
+.match-details-btn {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 11px 20px;
+  background: #59613b;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.match-details-btn:hover {
+  background: #41482b;
+}
+
+.matches-message {
+  text-align: center;
+  padding: 50px 20px;
+  color: #454c30;
+}
+
+.error-message {
+  color: #b42318;
+}
+
+@media (max-width: 600px) {
+  .matches-page {
+    padding: 30px 15px;
+  }
+
+  .matches-header h1 {
+    font-size: 27px;
+  }
+}
